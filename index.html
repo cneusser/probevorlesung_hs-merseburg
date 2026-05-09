@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Merseburg – Probevorlesung | Wissensseite</title>
+<style>
+  :root {
+    --navy:    #1A2C5A;
+    --accent:  #4F81BD;
+    --light:   #E9F0FA;
+    --vlight:  #F4F7FC;
+    --charcoal:#252629;
+    --gray:    #6D7278;
+    --white:   #FFFFFF;
+    --red:     #C0504D;
+    --green:   #4CAF7D;
+    --amber:   #E8A838;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    color: var(--charcoal);
+    background: var(--vlight);
+    line-height: 1.6;
+  }
+
+  /* ── TOP HEADER ── */
+  .site-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 28px 48px 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .site-header .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; opacity: 0.72; margin-bottom: 4px;
+  }
+  .site-header h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.3px; }
+  .site-header .meta { margin-top: 6px; font-size: 12px; opacity: 0.7; }
+  .nav-pills { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-pills a {
+    color: var(--white); background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 20px;
+    padding: 4px 14px; font-size: 12px; text-decoration: none; transition: background .2s;
+  }
+  .nav-pills a:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── STICKY NAV ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white); border-bottom: 3px solid var(--accent);
+    padding: 10px 48px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .sticky-nav a {
+    color: var(--navy); background: var(--light);
+    border-radius: 14px; padding: 4px 12px;
+    font-size: 12px; font-weight: 600; text-decoration: none;
+    transition: background .15s;
+  }
+  .sticky-nav a:hover { background: var(--accent); color: var(--white); }
+  .sticky-nav .divider { color: var(--gray); align-self: center; font-size: 12px; padding: 0 4px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+  @media (max-width: 800px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .site-header, .sticky-nav { padding-left: 20px; padding-right: 20px; }
+  }
+  @media (min-width: 600px) and (max-width: 800px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── SECTION BANNERS ── */
+  .section-banner {
+    background: var(--navy); color: var(--white);
+    border-radius: 8px; padding: 20px 28px; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-banner .stag {
+    background: var(--accent); border-radius: 4px;
+    padding: 3px 10px; font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap;
+  }
+  .section-banner h2 { font-size: 18px; font-weight: 700; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white); border-radius: 8px;
+    border: 1px solid #D3DFF0; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(26,44,90,0.06);
+    margin-bottom: 20px;
+  }
+  .card-header {
+    background: var(--light); border-bottom: 2px solid var(--accent);
+    padding: 12px 18px; font-size: 13px; font-weight: 700;
+    color: var(--navy); letter-spacing: 0.3px;
+  }
+  .card-body { padding: 16px 18px; }
+
+  /* ── TABLES ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th {
+    background: var(--navy); color: var(--white);
+    padding: 9px 12px; text-align: left;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid #E2ECF7; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--light); }
+  tr:last-child td { border-bottom: none; }
+  .num-col { background: var(--accent) !important; color: var(--white); font-weight: 700; text-align: center; width: 36px; }
+
+  /* ── FLOW PATH (Cluster → MSTM → Archetype) ── */
+  .flow-path {
+    display: flex; align-items: center; gap: 0;
+    margin: 16px 0; flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--navy); color: var(--white);
+    border-radius: 6px; padding: 12px 16px;
+    text-align: center; flex: 1; min-width: 140px;
+  }
+  .flow-step .fs-num { font-size: 22px; font-weight: 900; color: var(--accent); line-height: 1; }
+  .flow-step .fs-label { font-size: 13px; font-weight: 700; margin-top: 4px; }
+  .flow-step .fs-sub { font-size: 11px; opacity: 0.75; margin-top: 3px; }
+  .flow-arrow {
+    color: var(--accent); font-size: 22px; font-weight: 900;
+    padding: 0 8px; flex-shrink: 0;
+  }
+
+  /* ── PHASE MODEL ── */
+  .phase-grid {
+    display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin: 12px 0;
+  }
+  @media (max-width: 700px) { .phase-grid { grid-template-columns: 1fr 1fr; } }
+  .phase-box {
+    border-radius: 6px; overflow: hidden; border: 1px solid #D3DFF0;
+  }
+  .phase-box .pb-head {
+    background: var(--navy); color: var(--white);
+    font-size: 11px; font-weight: 700; padding: 7px 9px;
+    letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;
+  }
+  .phase-box .pb-num {
+    background: var(--accent); border-radius: 50%;
+    width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; flex-shrink: 0;
+  }
+  .phase-box .pb-body { padding: 9px; font-size: 12px; color: var(--charcoal); line-height: 1.4; }
+
+  /* ── MSTM GRID ── */
+  .mstm-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin: 12px 0; }
+  @media (max-width: 700px) { .mstm-grid { grid-template-columns: 1fr 1fr; } }
+  .mstm-cell { border-radius: 6px; overflow: hidden; border: 1px solid #D3DFF0; }
+  .mstm-cell .mstm-head { background: var(--navy); color: var(--white); font-size: 11px; font-weight: 700; padding: 8px 10px; letter-spacing: 0.5px; }
+  .mstm-cell .mstm-body { padding: 10px; font-size: 12.5px; color: var(--charcoal); line-height: 1.45; }
+  .mstm-cell .mstm-dim { font-size: 10px; color: var(--gray); margin-top: 6px; font-style: italic; }
+
+  /* ── CONFIG GRID ── */
+  .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  @media (max-width: 600px) { .config-grid { grid-template-columns: 1fr; } }
+  .config-card { border-radius: 6px; overflow: hidden; border: 1px solid #D3DFF0; }
+  .config-card .cc-head { color: var(--white); font-size: 13px; font-weight: 800; padding: 10px 14px; letter-spacing: 0.3px; }
+  .config-card .cc-meta { font-size: 11px; opacity: 0.85; font-weight: 400; margin-top: 2px; }
+  .config-card .cc-body { padding: 12px 14px; font-size: 13px; color: var(--charcoal); background: var(--white); line-height: 1.5; }
+  .config-card .cc-row { display: flex; gap: 8px; margin-bottom: 7px; font-size: 12.5px; }
+  .config-card .cc-key { font-weight: 700; color: var(--navy); white-space: nowrap; min-width: 80px; }
+  .config-card .cc-quote { font-style: italic; color: var(--accent); font-size: 12px; margin-bottom: 8px; border-left: 3px solid var(--accent); padding-left: 8px; line-height: 1.4; }
+
+  /* ── ARCHETYPES ── */
+  .arch-section { margin-bottom: 24px; }
+  .arch-group-header {
+    background: var(--navy); color: var(--white);
+    padding: 10px 16px; border-radius: 6px 6px 0 0;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .arch-group-header .ag-tag {
+    background: var(--accent); border-radius: 12px; padding: 2px 10px;
+    font-size: 11px; font-weight: 700;
+  }
+  .arch-cards { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: #D3DFF0; }
+  @media (max-width: 700px) { .arch-cards { grid-template-columns: 1fr 1fr; } }
+  .arch-card {
+    background: var(--white); padding: 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .arch-card .ac-name { font-size: 14px; font-weight: 800; color: var(--navy); }
+  .arch-card .ac-char { font-size: 12.5px; color: var(--charcoal); line-height: 1.4; }
+  .arch-card .ac-traits { font-size: 11.5px; color: var(--gray); font-style: italic; }
+  .arch-card .ac-quote { font-size: 12px; color: var(--accent); font-style: italic; border-left: 2px solid var(--accent); padding-left: 7px; line-height: 1.35; margin-top: 4px; }
+  .arch-card .ac-cases { font-size: 11px; color: var(--gray); margin-top: 4px; }
+  .arch-card.neg { background: #FFF9F9; }
+  .arch-card.pos { background: #F6FBF8; }
+
+  /* ── HEATMAP LEGEND ── */
+  .heatmap-grid {
+    display: grid; grid-template-columns: 140px repeat(4,1fr); gap: 1px;
+    background: #D3DFF0; border-radius: 6px; overflow: hidden; margin: 12px 0; font-size: 12px;
+  }
+  .hm-cell { background: var(--white); padding: 7px 9px; }
+  .hm-header { background: var(--navy); color: var(--white); font-weight: 700; padding: 7px 9px; font-size: 11px; }
+  .hm-high { background: #E8F5E9; font-weight: 700; color: #2E7D32; }
+  .hm-mid  { background: #FFF8E1; color: #E65100; }
+  .hm-low  { background: #FFEBEE; color: #B71C1C; }
+
+  /* ── RESEARCH OPPORTUNITIES ── */
+  .research-domain {
+    background: var(--white); border-radius: 8px;
+    border: 1px solid #D3DFF0; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(26,44,90,0.06);
+    margin-bottom: 16px;
+  }
+  .rd-header {
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .rd-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .rd-header h3 { font-size: 15px; font-weight: 800; }
+  .rd-header .rd-sub { font-size: 12.5px; margin-top: 2px; }
+  .rd-body { padding: 0 18px 16px; }
+  .rd-item {
+    border-left: 3px solid; border-radius: 0 4px 4px 0;
+    padding: 10px 14px; margin-bottom: 8px; background: var(--vlight);
+  }
+  .rd-item strong { display: block; font-size: 13px; margin-bottom: 3px; }
+  .rd-item p { font-size: 12.5px; color: var(--gray); line-height: 1.45; }
+  .rd-item .rd-ref { font-size: 11px; color: var(--accent); margin-top: 4px; font-style: italic; }
+
+  /* ── MISC ── */
+  .pull-quote {
+    border-left: 4px solid var(--accent); background: var(--light);
+    border-radius: 0 6px 6px 0; padding: 14px 18px;
+    margin: 16px 0; font-style: italic; color: var(--navy);
+    font-size: 14px; line-height: 1.55;
+  }
+  .pull-quote .source { margin-top: 6px; font-size: 12px; color: var(--gray); font-style: normal; }
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 12px 0; }
+  @media (max-width: 600px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+  .stat-box { border-radius: 6px; padding: 14px 12px; text-align: center; }
+  .stat-box .num { font-size: 26px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .stat-box .desc { font-size: 11.5px; line-height: 1.35; }
+  .formula-box {
+    background: var(--navy); color: var(--white); border-radius: 6px;
+    padding: 16px 24px; text-align: center; font-style: italic; font-size: 15px;
+    margin: 12px 0; line-height: 1.6;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    background: var(--light); border: 1px solid #B8CCEA; color: var(--navy);
+    border-radius: 12px; padding: 3px 10px; font-size: 11.5px; font-weight: 600;
+  }
+  .highlight-box {
+    background: var(--navy); color: var(--white); border-radius: 6px;
+    padding: 16px 20px; margin: 12px 0; font-size: 14px; font-weight: 600;
+    font-style: italic; text-align: center;
+  }
+  .sources { margin-top: 24px; font-size: 12px; color: var(--gray); line-height: 1.8; }
+  .sources strong { color: var(--navy); }
+  section { margin-bottom: 52px; }
+  .section-intro { font-size: 14px; color: var(--gray); margin-bottom: 20px; line-height: 1.6; }
+  .lead { font-size: 15.5px; color: var(--charcoal); font-weight: 500; margin-bottom: 12px; line-height: 1.6; }
+  .footnote { font-size: 12px; color: var(--gray); font-style: italic; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">HS Merseburg · Probevorlesung · Wissensseite</div>
+  <h1>Sprintplanung in Digitalisierungsprojekten &amp; Wissenschaftlicher Kurzvortrag</h1>
+  <p class="meta">Christian Neusser, DBA &nbsp;|&nbsp; Bewerbung auf Professur Projektmanagement, Digitalisierung &amp; ABWL &nbsp;|&nbsp; HS Merseburg</p>
+</header>
+
+<nav class="sticky-nav">
+  <a href="#sprintplanung">📋 Sprintplanung</a>
+  <a href="#rollen">Scrum-Rollen</a>
+  <a href="#kernfragen">3 Kernfragen</a>
+  <a href="#glossar">Glossar</a>
+  <span class="divider">|</span>
+  <a href="#research">🔬 Research Talk</a>
+  <a href="#analyseweg">Analyseweg</a>
+  <a href="#mstm">MSTM-Framework</a>
+  <a href="#konfigurationen">4 Konfigurationen</a>
+  <a href="#archetypen">16 Archetypen</a>
+  <a href="#forschung">Forschungspotenzial</a>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     SECTION 1 — SPRINTPLANUNG
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="sprintplanung">
+  <div class="section-banner">
+    <span class="stag">Teil 1</span>
+    <div>
+      <h2>Sprintplanung in Digitalisierungsprojekten</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">30-minütige Probevorlesung &nbsp;|&nbsp; Deutsch &nbsp;|&nbsp; Scrum Guide 2020</div>
+    </div>
+  </div>
+
+  <!-- Lernziele -->
+  <div class="card">
+    <div class="card-header">Lernziele (Bloom's Taxonomy)</div>
+    <div class="card-body">
+      <table>
+        <tr><th style="width:110px">Niveau</th><th>Kompetenz</th></tr>
+        <tr><td><strong>Wissen</strong></td><td>Die Scrum-Rollen und ihre Verantwortlichkeiten in Digitalisierungsprojekten benennen</td></tr>
+        <tr><td><strong>Verstehen</strong></td><td>Die drei Kernfragen der Sprintplanung erklären und auf ein Praxisbeispiel anwenden</td></tr>
+        <tr><td><strong>Anwenden</strong></td><td>Ein Sprint Goal formulieren und User Stories mit Story Points schätzen</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Scrum-Rollen -->
+  <div class="card" id="rollen">
+    <div class="card-header">Scrum-Rollen im Überblick (Scrum Guide 2020)</div>
+    <div class="card-body">
+      <table>
+        <tr><th>Rolle</th><th>Hauptverantwortung</th><th>Beitrag zur Sprintplanung</th></tr>
+        <tr>
+          <td><strong>Product Owner</strong></td>
+          <td>Priorisiert Product Backlog, vertritt Kundenanforderungen, maximiert den Wert</td>
+          <td>Erklärt Backlog-Items, bestätigt Sprint Goal, klärt Akzeptanzkriterien</td>
+        </tr>
+        <tr>
+          <td><strong>Scrum Master</strong></td>
+          <td>Coacht Team und Organisation, moderiert Scrum-Events, beseitigt Impediments</td>
+          <td>Moderiert Sprint Planning, sichert Timeboxing, facilitiert Konsens</td>
+        </tr>
+        <tr>
+          <td><strong>Developer(s)</strong></td>
+          <td>Baut das Increment, selbstorganisierend, cross-functional, Definition of Done verantwortlich</td>
+          <td>Schätzt Story Points, wählt Items aus, erstellt Sprint Backlog mit Aufgabenplan</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 3 Kernfragen -->
+  <div class="card" id="kernfragen">
+    <div class="card-header">Die drei Kernfragen der Sprintplanung</div>
+    <div class="card-body">
+      <table>
+        <tr><th style="width:40px">#</th><th>Frage</th><th>Ergebnis</th></tr>
+        <tr>
+          <td class="num-col">1</td>
+          <td><strong>Warum ist dieser Sprint wertvoll?</strong></td>
+          <td><strong>Sprint Goal</strong> – ein klares, messbares Ziel, das dem Sprint einen einheitlichen Zweck gibt</td>
+        </tr>
+        <tr>
+          <td class="num-col">2</td>
+          <td><strong>Was kann in diesem Sprint abgeschlossen werden?</strong></td>
+          <td><strong>Sprint Backlog</strong> – ausgewählte Product Backlog Items (PBIs), die das Team für realisierbar hält</td>
+        </tr>
+        <tr>
+          <td class="num-col">3</td>
+          <td><strong>Wie wird die ausgewählte Arbeit erledigt?</strong></td>
+          <td><strong>Aufgabenplan</strong> – konkrete Tasks pro PBI, Verantwortlichkeiten, Abhängigkeiten</td>
+        </tr>
+      </table>
+      <div style="margin-top:14px;">
+        <div class="formula-box">
+          „Wir helfen <em>[Nutzer-/Kundensegment]</em> dabei, <em>[Ziel zu erreichen]</em>,<br>
+          indem wir <em>[Inkrement]</em> bereitstellen." &nbsp;— Sprint Goal Formel
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glossar -->
+  <div class="card" id="glossar">
+    <div class="card-header">Schlüsselbegriffe</div>
+    <div class="card-body">
+      <table>
+        <tr><th>Begriff</th><th>Definition</th></tr>
+        <tr><td><strong>Product Backlog</strong></td><td>Priorisierte Liste aller Produktanforderungen (User Stories, Bugfixes, technische Aufgaben) – einzige Quelle der Arbeit für das Scrum Team</td></tr>
+        <tr><td><strong>Sprint Backlog</strong></td><td>Die für diesen Sprint ausgewählten Items + Aufgabenplan des Entwicklungsteams; gehört den Developers</td></tr>
+        <tr><td><strong>Increment</strong></td><td>Das fertige, potenziell auslieferbare Ergebnis am Sprint-Ende – muss die Definition of Done erfüllen</td></tr>
+        <tr><td><strong>Definition of Done (DoD)</strong></td><td>Geteilte Qualitätskriterien: ein Item gilt erst als ‚fertig', wenn alle DoD-Kriterien erfüllt sind</td></tr>
+        <tr><td><strong>User Story</strong></td><td>Anforderungsbeschreibung aus Nutzerperspektive: „Als [Rolle] möchte ich [Funktion], damit [Nutzen]."</td></tr>
+        <tr><td><strong>Story Points</strong></td><td>Relative Schätzeinheit für Komplexität + Aufwand; kein Zeitmaß. Fibonacci-Skala: 1, 2, 3, 5, 8, 13, 21 …</td></tr>
+        <tr><td><strong>Velocity</strong></td><td>Durchschnittlich abgeschlossene Story Points pro Sprint – Planungsreferenz, kein KPI oder Leistungsmaß</td></tr>
+        <tr><td><strong>Timeboxing</strong></td><td>Feste Zeitgrenze: Sprint Planning max. 8h (4-Wochen-Sprint); kein Event wird verlängert</td></tr>
+        <tr><td><strong>Impediment</strong></td><td>Hindernis, das den Fortschritt des Teams blockiert – Scrum Master ist verantwortlich für Beseitigung</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sources">
+    <strong>Quellen:</strong><br>
+    Schwaber, K. &amp; Sutherland, J. (2020). <em>The Scrum Guide.</em> scrumguides.org (kostenlos verfügbar)<br>
+    Beck, K. et al. (2001). <em>Manifesto for Agile Software Development.</em> agilemanifesto.org
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     SECTION 2 — RESEARCH TALK
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="research">
+  <div class="section-banner">
+    <span class="stag">Teil 2</span>
+    <div>
+      <h2>Wissenschaftlicher Kurzvortrag (Research Talk)</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">15 min English &nbsp;|&nbsp; DBA Thesis, University of Reading / Henley Business School (2025)</div>
+    </div>
+  </div>
+
+  <!-- Studie -->
+  <div class="card">
+    <div class="card-header">Die Studie – Empirische Grundlage</div>
+    <div class="card-body">
+      <p style="font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;">
+        Navigating External Succession in German Mittelstand Family-Owned Manufacturing Companies
+      </p>
+      <p style="color:var(--gray);font-style:italic;font-size:13.5px;margin-bottom:16px;">
+        A Multi-Perspective Study on Leadership Transition, Governance, and Socioemotional Wealth
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-box" style="background:var(--navy);color:var(--white);">
+          <div class="num">102</div>
+          <div class="desc">Interviews<br><span style="opacity:.75">Vorgänger · Nachfolger · Gesellschafter · Berater</span></div>
+        </div>
+        <div class="stat-box" style="background:var(--accent);color:var(--white);">
+          <div class="num">42</div>
+          <div class="desc">Familienunternehmen<br><span style="opacity:.85">8 Kernfälle + 34 Validierungsfirmen</span></div>
+        </div>
+        <div class="stat-box" style="background:var(--light);color:var(--navy);">
+          <div class="num" style="font-size:20px;">4 + 16</div>
+          <div class="desc" style="color:var(--charcoal);">Cluster-Konfigurationen<br>+ Akteurs-Archetypen</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px;">
+        <div>
+          <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;">Methodischer Ansatz</p>
+          <div class="tag-row">
+            <span class="tag">Abduktives Vorgehen</span>
+            <span class="tag">Gioia-Methodik</span>
+            <span class="tag">Interpretivist Paradigma</span>
+            <span class="tag">Prozessanalyse</span>
+            <span class="tag">Multi-perspektivisch</span>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;">Theoretische Grundlagen</p>
+          <div class="tag-row">
+            <span class="tag">Legitimacy Theory (Scott, 2013)</span>
+            <span class="tag">SEW (Gomez-Mejia et al., 2007)</span>
+            <span class="tag">Stewardship Theory</span>
+            <span class="tag">Agency Theory</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-quote" style="margin-top:18px;">
+        <strong style="font-style:normal;color:var(--navy);">Forschungsfrage:</strong><br>
+        Wie bauen extern berufene Nachfolger operative Legitimität in deutschen familiengeführten Produktions-KMU in der Post-Sukzessionsphase auf?
+      </div>
+      <p class="footnote">Quelle: Neusser, C. (2025). DBA Thesis, University of Reading / Henley Business School.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     ANALYSEWEG: Cluster → MSTM → Archetypen
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="analyseweg">
+  <div class="section-banner" style="background:#2A3F72;">
+    <span class="stag" style="background:#E8A838;color:#1A2C5A;">Analytischer Kern</span>
+    <div>
+      <h2>Der Analyseweg: Von den 4 Clustern über das MSTM-Framework zu den 16 Archetypen</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">Wie die drei Erkenntnisebenen zusammenhängen (Neusser, 2025, Kap. 4.7)</div>
+    </div>
+  </div>
+
+  <p class="lead">
+    Die Dissertation entwickelt keine isolierten Einzelbefunde, sondern eine verschachtelte Analytik:
+    Die vier <strong>Cluster-Konfigurationen</strong> beschreiben <em>was</em> passiert (Muster auf Firmenebene),
+    das <strong>MSTM-Framework</strong> erklärt <em>wie</em> es passiert (Mechanismen auf Prozessebene),
+    und die <strong>16 Akteurs-Archetypen</strong> zeigen <em>wer</em> es gestaltet (Verhaltenslogiken auf Akteursebene).
+    Alle drei Ebenen sind empirisch induktiv aus 102 Interviews destilliert und theoretisch trianguliert.
+  </p>
+
+  <!-- Flussdiagramm -->
+  <div class="card">
+    <div class="card-header">Der dreistufige Erkenntnisweg</div>
+    <div class="card-body">
+      <div class="flow-path">
+        <div class="flow-step">
+          <div class="fs-num">①</div>
+          <div class="fs-label">4 Cluster-Konfigurationen</div>
+          <div class="fs-sub">Governance × Narrativ<br>→ Firmenebene</div>
+        </div>
+        <div class="flow-arrow">⟶</div>
+        <div class="flow-step" style="background:#2A4A7F;">
+          <div class="fs-num" style="color:#E8A838;">②</div>
+          <div class="fs-label">MSTM-Framework</div>
+          <div class="fs-sub">Mechanisms · Structure<br>Trust · Mandate<br>→ Prozessebene</div>
+        </div>
+        <div class="flow-arrow">⟶</div>
+        <div class="flow-step">
+          <div class="fs-num">③</div>
+          <div class="fs-label">16 Akteurs-Archetypen</div>
+          <div class="fs-sub">Verhaltenslogiken<br>4 Stakeholder-Gruppen<br>→ Akteursebene</div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:20px;">
+        <div style="background:var(--light);border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:8px;">① Cluster-Identifikation (Kap. 4.7.1)</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            Zweistufiger Analyseprozess: Zuerst wurden 8 Kernfälle intensiv untersucht und miteinander verglichen
+            (Within-Case- und Cross-Case-Coding, trianguliert mit Dokumenten wie Beiratsprotokollen und
+            Nachfolgeplänen). Im zweiten Schritt wurden 34 Validierungsfirmen einbezogen, um Muster zu
+            bestätigen und Ausreißer zu identifizieren. Die Klassifikation erfolgt entlang von fünf
+            beobachtbaren MSTM-Dimensionen.
+          </p>
+        </div>
+        <div style="background:var(--light);border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:8px;">② MSTM als analytisches Scharnier (Kap. 4.7.1–4.7.2)</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            Das MSTM-Framework dient <em>doppelter</em> Funktion: Es liefert die Clusterungskriterien
+            (Governance-Formalität, Integrationsmechanismen, Vertrauenskonfiguration, Mandatsbildung),
+            und es erklärt <em>warum</em> Cluster sich unterscheiden. Die vier MSTM-Dimensionen ko-evolvieren
+            während des Übergangsprozesses – sie sind keine statischen Variablen, sondern dynamisch verknüpfte
+            Prozessgrößen (Neusser, 2025).
+          </p>
+        </div>
+        <div style="background:var(--light);border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:8px;">③ Archetypen als Akteurs-Ebene (Kap. 4.7.3)</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            Aus den 102 Interviews wurden durch interpretatives Gioia-Coding wiederkehrende Verhaltensmuster
+            identifiziert: Wie positionieren sich Akteure innerhalb des MSTM-Rahmens? Archetypen sind
+            keine statischen Persönlichkeitstypen, sondern <em>Rollenenactments</em> – situiert im
+            organisationalen Kontext. Dieselbe Person kann über Zeit zwischen Archetypen wechseln, z.&nbsp;B.
+            Architect → Ghost, abhängig von emotionaler Closure oder Governance-Adaptation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fünf-Phasen-Modell -->
+  <div class="card">
+    <div class="card-header">Das Fünf-Phasen-Modell externer Nachfolge (Neusser, 2025, Kap. 4)</div>
+    <div class="card-body">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">
+        Externe Nachfolge ist kein einmaliger Übertragungsakt, sondern ein rekursiver Aushandlungsprozess
+        des Mandats – verteilt über fünf sich überlappende Phasen (Viva Presentation, Slide 8).
+      </p>
+      <div class="phase-grid">
+        <div class="phase-box">
+          <div class="pb-head"><span class="pb-num">1</span> Trigger</div>
+          <div class="pb-body">Pensionierung, Krise, Wachstumsstagnation oder strategischer Schock erzeugt den Bedarf nach externer Führung</div>
+        </div>
+        <div class="phase-box">
+          <div class="pb-head"><span class="pb-num">2</span> Selektion</div>
+          <div class="pb-body">Formale Suche trifft informale Erwartungen &amp; Legacy-Narrative darüber, „wer passt" – kultureller Fit vor Kompetenz</div>
+        </div>
+        <div class="phase-box">
+          <div class="pb-head"><span class="pb-num">3</span> Onboarding</div>
+          <div class="pb-body">Frühe Rollenklarheit, Stakeholder-Zugang, Governance-Unterstützung oder deren Fehlen prägen das initiale Mandat</div>
+        </div>
+        <div class="phase-box">
+          <div class="pb-head"><span class="pb-num">4</span> Legitimierung</div>
+          <div class="pb-body">Nachfolger baut oder verliert Legitimität durch Entscheidungen, Symbolik, Kommunikation und Umgang mit Widerstand</div>
+        </div>
+        <div class="phase-box">
+          <div class="pb-head"><span class="pb-num">5</span> Renewal / Exit</div>
+          <div class="pb-body">Trajektorien divergieren: Konsolidierung &amp; Erneuerung, partielle Eindämmung, oder Umkehrung / Abgang</div>
+        </div>
+      </div>
+      <p class="footnote">Dieses Modell ist nicht-linear; mehrere Fälle zeigen Rückschleifen zwischen den Phasen, insbesondere bei Governance-Krisen.</p>
+    </div>
+  </div>
+
+  <!-- Cluster-Zuordnungslogik -->
+  <div class="card">
+    <div class="card-header">Clusterung nach MSTM-Kriterien – Diagnostische Attribute (Table 27, Neusser 2025)</div>
+    <div class="card-body">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">
+        Jede Firma wird anhand von fünf beobachtbaren MSTM-Dimensionen einem Cluster zugewiesen:
+        Governance-Formalität · Narrativ-Orientierung · Typischer Auslöser · Integrationsmechanismen · Mandatsbildungs-Trajektorie.
+        Die Cluster sind keine rigiden Kategorien, sondern analytische Linsen – Epsilon und Theta
+        demonstrieren Trajektorienwechsel im Zeitverlauf.
+      </p>
+      <table>
+        <tr>
+          <th>Cluster</th>
+          <th>Governance</th>
+          <th>Narrativ (Framing)</th>
+          <th>Typischer Trigger</th>
+          <th>Mandatsbildung</th>
+        </tr>
+        <tr>
+          <td><strong>Legacy Stewards</strong></td>
+          <td>Hoch institutionalisiert</td>
+          <td>Stewardship / Kontinuität<br><em>„Custodian of legacy"</em></td>
+          <td>Geplanter Ruhestand, geordneter Übergang</td>
+          <td>Entsteht inkrementell durch symbolische Kontinuität</td>
+        </tr>
+        <tr>
+          <td><strong>Crisis Intervenors</strong></td>
+          <td>Niedrig / unklar / in flux</td>
+          <td>Extern auferlegt / fragmentiert<br><em>„Rescue mission"</em></td>
+          <td>Akute Notlage (Insolvenz, plötzlicher Abgang)</td>
+          <td>Auferlegt, häufig angefochten, hohes Turnover-Risiko</td>
+        </tr>
+        <tr>
+          <td><strong>Strategic Revitalisers</strong></td>
+          <td>Mittel-Hoch, adaptiv</td>
+          <td>Transformativ / Change Agent<br><em>„Driver of renewal"</em></td>
+          <td>Strategische Neupositionierung, Digitalisierung</td>
+          <td>Konditional, an Innovation &amp; messbare Ergebnisse gebunden</td>
+        </tr>
+        <tr>
+          <td><strong>Hybrid Navigators</strong></td>
+          <td>Mittel, ungleichmäßig</td>
+          <td>Oszillierend / widersprüchlich<br><em>Tradition UND Wandel</em></td>
+          <td>Komplexe Mehrfamilien-Gesellschafterstruktur</td>
+          <td>Provisorisch, wiederholt renegotiert, fluid</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     MSTM FRAMEWORK
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="mstm">
+  <div class="section-banner">
+    <span class="stag">Framework</span>
+    <div>
+      <h2>Das MSTM-Framework – Vier Dimensionen der Legitimität</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">Mechanisms · Structure · Trust · Mandate — ursprünglich: Multilevel Succession Transformation Model</div>
+    </div>
+  </div>
+
+  <p class="lead">
+    Das MSTM-Framework (ursprünglich „Multilevel Succession Transformation Model", Neusser 2025, Paper 3 / Appendix A.3)
+    beschreibt vier interdependente funktionale Domänen, die die Dynamik externer Nachfolge prägen.
+    Die Dimensionen wurden induktiv aus Interviews und Dokumenten entwickelt und dienen gleichzeitig als
+    analytische Kategorien und interpretative Anker.
+  </p>
+
+  <div class="card">
+    <div class="card-header">Die vier MSTM-Dimensionen</div>
+    <div class="card-body">
+      <div class="mstm-grid">
+        <div class="mstm-cell">
+          <div class="mstm-head">M – Mechanisms</div>
+          <div class="mstm-body">
+            Werkzeuge, Routinen und Onboarding-Praktiken, die zur Steuerung des Führungsübergangs eingesetzt werden und Unsicherheit für Schlüssel-Stakeholder reduzieren.
+            <br><br>
+            Beispiele: strategische Alignment-Workshops, Townhall-Auftritte, symbolische Einbeziehung (gemeinsame Außentermine), formale Berichtsprotokolle.
+            <div class="mstm-dim">→ Verbindung zum Cluster: Hohe Mechanismusdichte → Legacy Stewards / Strategic Revitalisers</div>
+          </div>
+        </div>
+        <div class="mstm-cell">
+          <div class="mstm-head">S – Structure</div>
+          <div class="mstm-body">
+            Formale Governance- und Organisationsarrangements, die Entscheidungsrechte, Aufsicht und Machtverteilung zwischen Eigentümern, Beiräten und externen Führungskräften definieren.
+            <br><br>
+            Beispiele: Beiräte, duale Berichtslinien, Advisory Boards, Gesellschafterversammlungen, formale Nachfolgedokumente.
+            <div class="mstm-dim">→ Verbindung zum Cluster: Niedrige Strukturreife → Crisis Intervenors; inkonsistente Struktur → Hybrid Navigators</div>
+          </div>
+        </div>
+        <div class="mstm-cell">
+          <div class="mstm-head">T – Trust</div>
+          <div class="mstm-body">
+            Evolvierendes relationales Vertrauen zwischen einkommenden Managern, Familiengesellschaftern, Mitarbeitern und Legacy-Beratern – manifestiert in impliziten Loyalitätserwartungen, informellen Einfluss-Netzwerken oder relationaler Resistenz.
+            <br><br>
+            Unterschieden in: relationales Vertrauen (gefühlsmäßig), kompetenzbasiertes Vertrauen (leistungsbasiert), institutionelles Vertrauen (formal).
+            <div class="mstm-dim">→ Kern-Einsicht: Vertrauen wird nicht übertragen, es muss aktiv ko-konstruiert werden</div>
+          </div>
+        </div>
+        <div class="mstm-cell">
+          <div class="mstm-head">M – Mandate</div>
+          <div class="mstm-body">
+            Die legitime Autorität zu führen, zu entscheiden und Veränderungen einzuleiten – typisch geprägt durch narrative Rahmung, kulturellen Fit und Alignment mit Gründerwerten.
+            <br><br>
+            Mandat ist nie „gegeben", es wird sozial konstruiert. Es kann graduell wachsen, angefochten oder entzogen werden – unabhängig von formaler Rollentitulierung.
+            <div class="mstm-dim">→ Zentrale These: Formale Autorität ≠ soziales Mandat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pull-quote">
+        „These four dimensions do not operate in isolation but are deeply interwoven. They co-evolve during the transition process, often producing reinforcing or conflicting dynamics."
+        <div class="source">— Neusser (2025), S. 157</div>
+      </div>
+      <div class="pull-quote">
+        „We had planned it for years. I wanted him to make it his own story."
+        <div class="source">— Interview A1, Vorgänger, Case Alpha (C23) — Beispiel für bewusst gestalteten Mechanismus-Einsatz (Neusser, 2025)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     4 KONFIGURATIONEN
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="konfigurationen">
+  <div class="section-banner">
+    <span class="stag">Clusters</span>
+    <div>
+      <h2>Vier Sukzessions-Konfigurationen (aus 42 Firmen / 102 Interviews)</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">Achsen: Governance-Formalität (x) × Narrative Orientierung (y) — Figure 1, Neusser (2025)</div>
+    </div>
+  </div>
+
+  <p class="lead">
+    Die vier Konfigurationen emergieren aus einer zwei-dimensionalen Typologieachse:
+    Die <strong>horizontale Achse</strong> misst den Grad formaler Governance-Strukturen und -Routinen
+    (von ad-hoc/informell bis hoch institutionalisiert); die <strong>vertikale Achse</strong> misst die
+    narrative Orientierung des Übergangsprozesses (von transformativ bis stewardship-orientiert).
+    Die Konfigurationen sind analytische Momentaufnahmen – mehrere Fälle zeigen Trajektorienwechsel im Zeitverlauf.
+  </p>
+
+  <div class="config-grid">
+
+    <div class="config-card">
+      <div class="cc-head" style="background:var(--navy);">
+        Legacy Stewards
+        <div class="cc-meta">Hoch Governance · Stewardship-Narrativ · Fälle: Alpha (C23), Delta (C26), Theta (C29)</div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-quote">„It never felt like a break – more like the next chapter of the same story."<br>Interview A3, Mitarbeiterin, Case Alpha (Neusser, 2025)</div>
+        <div class="cc-row"><span class="cc-key">Trigger:</span><span>Geplanter Ruhestand; Founder schafft proaktiv eine ermöglichende Umgebung</span></div>
+        <div class="cc-row"><span class="cc-key">Mechanisms:</span><span>Strukturiertes Onboarding, Mentoring, symbolische Einbeziehung (Townhalls, gemeinsame Events)</span></div>
+        <div class="cc-row"><span class="cc-key">Trust:</span><span>Relational, wertbasierter Aufbau über Zeit; geteilte Werte und sustained interaction</span></div>
+        <div class="cc-row"><span class="cc-key">Mandat:</span><span>Entsteht inkrementell durch relationale und prozedurale Bestätigung – nicht in einem singulären Akt</span></div>
+        <div class="cc-row"><span class="cc-key">Outcome:</span><span>Erfolgreiche Transformation (Alpha), symbolische Kontinuität (Delta), stabilisierte Stewardship-Logik (Theta)</span></div>
+      </div>
+    </div>
+
+    <div class="config-card">
+      <div class="cc-head" style="background:var(--red);">
+        Crisis Intervenors
+        <div class="cc-meta">Niedrig Governance · Extern auferlegt · Fall: Beta (C20)</div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-quote">„He was gone, but everyone still looked to him for approval."<br>Interview B5, Mitarbeiter, Case Beta (Neusser, 2025)</div>
+        <div class="cc-row"><span class="cc-key">Trigger:</span><span>Akute Krise (Liquiditätsengpass, externer Bankendruck) – keine strategische Planung</span></div>
+        <div class="cc-row"><span class="cc-key">Mechanisms:</span><span>Minimal oder fehlend; ad-hoc-Insertion; Legitimierungsrituale absent</span></div>
+        <div class="cc-row"><span class="cc-key">Trust:</span><span>Fragil bis nicht vorhanden; muss unter Druck real-time aufgebaut werden – meist gelingt dies nicht</span></div>
+        <div class="cc-row"><span class="cc-key">Mandat:</span><span>Extern auferlegt, sozial nicht konstruiert; Founder behält informalen Einfluss → Doppel-Autorität → Konfusion</span></div>
+        <div class="cc-row"><span class="cc-key">Outcome:</span><span>Frühzeitiger Abgang des Nachfolgers; anhaltende Governance-Fragilität</span></div>
+      </div>
+    </div>
+
+    <div class="config-card">
+      <div class="cc-head" style="background:var(--accent);">
+        Strategic Revitalisers
+        <div class="cc-meta">Mittel-Hoch Governance · Transformativ · Fälle: Gamma (C10), Epsilon (C12)</div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-quote">„We didn't want someone to preserve – we needed someone to challenge and renew."<br>Interview G2, Senior Family Member, Case Gamma (Neusser, 2025)</div>
+        <div class="cc-row"><span class="cc-key">Trigger:</span><span>Strategische Neupositionierung, Digitalisierung, Internationalisierung; proaktive Erneuerungsintention</span></div>
+        <div class="cc-row"><span class="cc-key">Mechanisms:</span><span>Formales Recruitment, strukturiertes Onboarding-Bootcamp, externe Berater in Governance-Design eingebunden</span></div>
+        <div class="cc-row"><span class="cc-key">Trust:</span><span>Durch Performance ausgehandelt, weniger heritage-basiert; KPI-Dashboards als Legitimierungsinstrument</span></div>
+        <div class="cc-row"><span class="cc-key">Mandat:</span><span>Konditionell – explizit an Innovations- und Wachstumsergebnisse geknüpft; stark am Anfang, erodierend bei Shareholder-Friction (Epsilon)</span></div>
+        <div class="cc-row"><span class="cc-key">Outcome:</span><span>Stabile Integration &amp; digitale Erneuerung (Gamma); partielle Erneuerung mit Ambiguität (Epsilon → Hybrid-Drift)</span></div>
+      </div>
+    </div>
+
+    <div class="config-card">
+      <div class="cc-head" style="background:#5B7FAB;">
+        Hybrid Navigators
+        <div class="cc-meta">Mittel Governance · Oszillierend · Fälle: Eta (C09), Zeta (C07)</div>
+      </div>
+      <div class="cc-body">
+        <div class="cc-quote">„He was hired to modernise the company, but also expected to protect its soul – it was a balancing act."<br>Interview E3, Senior Executive, Case Eta (Neusser, 2025)</div>
+        <div class="cc-row"><span class="cc-key">Trigger:</span><span>Komplexe Mehrfamilien-Eigentümerstruktur, konkurrierende Logiken und Erwartungen</span></div>
+        <div class="cc-row"><span class="cc-key">Mechanisms:</span><span>Gemischte Signale; episodisches Onboarding; Mediation und Stakeholder-Management werden zentral</span></div>
+        <div class="cc-row"><span class="cc-key">Trust:</span><span>Situational und ungleichmäßig verteilt; Mechanismen wurden ad-hoc reinterpretiert; konstante relationale Renegotiation nötig</span></div>
+        <div class="cc-row"><span class="cc-key">Mandat:</span><span>Fluid, provisorisch, wiederholt in Frage gestellt; formal vorhanden aber in der Praxis unterminiert</span></div>
+        <div class="cc-row"><span class="cc-key">Outcome:</span><span>Contested integration (Eta); transformative Veränderung mit kultureller Resistenz (Zeta)</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <div class="card-header">Legitimationsdynamiken der 8 Kernfälle – Cross-Case Vergleich (Table 26, Neusser 2025)</div>
+    <div class="card-body">
+      <table>
+        <tr><th>Fall</th><th>Cluster</th><th>Strukturelle LEG</th><th>Relationale LEG</th><th>Narrative LEG</th><th>Outcome</th></tr>
+        <tr><td><strong>Alpha (C23)</strong></td><td>Legacy Steward</td><td>Mittel (Advisory Board)</td><td>Hoch (gradueller Vertrauensaufbau)</td><td>Hoch (wertbasierte Alignment)</td><td>Erfolgreiche Transformation</td></tr>
+        <tr><td><strong>Beta (C20)</strong></td><td>Crisis Intervenor</td><td>Niedrig (kein formaler Beirat)</td><td>Niedrig (interne Resistenz)</td><td>Niedrig (konfligierende Identität)</td><td>Früher Abgang des Nachfolgers</td></tr>
+        <tr><td><strong>Gamma (C10)</strong></td><td>Strategic Revitaliser</td><td>Hoch (Aufsichtsrat)</td><td>Hoch (Mentoring-Unterstützung)</td><td>Mittel-Hoch (symbolisches Bridging)</td><td>Stabile Integration</td></tr>
+        <tr><td><strong>Delta (C26)</strong></td><td>Legacy Steward</td><td>Mittel (Founder Advisory)</td><td>Niedrig (unklare Autorität)</td><td>Niedrig (kulturelle Dissonanz)</td><td>Abgebrochene Transition</td></tr>
+        <tr><td><strong>Epsilon (C12)</strong></td><td>Str. Revitaliser → Hybrid</td><td>Mittel (Berater involviert)</td><td>Mittel (selektives Vertrauen)</td><td>Mittel (Industry-LEG)</td><td>Partielle Erneuerung</td></tr>
+        <tr><td><strong>Zeta (C07)</strong></td><td>Hybrid Navigator</td><td>Hoch (Dual Reporting)</td><td>Hoch (Listening Sessions)</td><td>Mittel (Legacy-Messaging)</td><td>Transformativer Wandel</td></tr>
+        <tr><td><strong>Eta (C09)</strong></td><td>Hybrid Navigator</td><td>Hoch (externe Aufsicht)</td><td>Mittel (formeller Respekt)</td><td>Niedrig (strategischer Bruch)</td><td>Contested integration</td></tr>
+        <tr><td><strong>Theta (C29)</strong></td><td>Legacy Steward</td><td>Sehr Hoch (PE co-investor)</td><td>Hoch (Co-Leadership mit Founder)</td><td>Hoch (Stewardship-Framing)</td><td>Full LEG achieved</td></tr>
+      </table>
+      <p class="footnote">LEG = Legitimacy. Quelle: Table 26, Neusser (2025), S. 156.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     16 AKTEURS-ARCHETYPEN
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="archetypen">
+  <div class="section-banner">
+    <span class="stag">Archetypen</span>
+    <div>
+      <h2>16 Akteurs-Archetypen – Verhaltensmuster in der Post-Sukzessionsphase</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">Induktiv kodiert aus 102 Interviews · 4 Stakeholder-Gruppen · Table 30, Neusser (2025, S. 171–172)</div>
+    </div>
+  </div>
+
+  <p class="lead">
+    Während die Cluster beschreiben, in welchem organisationalen Kontext externe Nachfolge stattfindet,
+    zeigen die Archetypen, <em>wie</em> die beteiligten Akteure innerhalb dieser Kontexte handeln.
+    Jeder Archetype repräsentiert ein stabiles Verhaltens-Konfigurationsmuster, das wiederholt über mehrere
+    Fälle beobachtet wurde. Wichtig: Archetypen sind keine fixen Persönlichkeitstypen, sondern
+    <strong>Rollenenactments</strong> – dieselbe Person kann im Zeitverlauf zwischen Archetypen wechseln.
+  </p>
+
+  <!-- VORGÄNGER -->
+  <div class="arch-section">
+    <div class="arch-group-header">
+      <span>👤</span> Vorgänger (Predecessors) <span class="ag-tag">4 Archetypen</span>
+      <span style="font-size:12px;font-weight:400;opacity:.8;">Wie verlässt der scheidende Founder/CEO die Organisation?</span>
+    </div>
+    <div class="arch-cards">
+      <div class="arch-card pos">
+        <div class="ac-name">Architect</div>
+        <div class="ac-char">Entwirft die Nachfolge aktiv, mentort den Nachfolger und schafft strukturelle Autonomie. Tritt strategisch in den Hintergrund, bleibt aber als Coach verfügbar.</div>
+        <div class="ac-traits">Strukturiert · ermöglichend · strategischer Rückzug</div>
+        <div class="ac-quote">„We had planned it for years. I wanted him to make it his own story." — Interview A1, Case Alpha</div>
+        <div class="ac-cases">Fallbeispiele: C23 (Alpha), C12 (Epsilon)</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Ghost</div>
+        <div class="ac-char">Tritt formal aus der Organisation aus, behält aber informalen Einfluss durch unformale Kanäle, Schattenpräsenz und Legacy-Autorität. Untergräbt unbeabsichtigt (oder bewusst) das Mandat des Nachfolgers.</div>
+        <div class="ac-traits">Unsichtbare Autorität · informale Kanäle · Schattenpräsenz</div>
+        <div class="ac-quote">„He was gone, but everyone still looked to him for approval." — Interview B5, Case Beta</div>
+        <div class="ac-cases">Fallbeispiele: C20 (Beta), C09 (Eta)</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Gatekeeper</div>
+        <div class="ac-char">Filtert oder blockiert Handlungsoptionen des Nachfolgers aktiv, um die bestehende Kultur zu schützen. Konservative, bremsende Kraft – nicht notwendigerweise aus schlechten Motiven.</div>
+        <div class="ac-traits">Protektiv · konservativ · verlangsamt Wandel</div>
+        <div class="ac-cases">Fallbeispiele: C09 (Eta), C07 (Zeta)</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Refugee</div>
+        <div class="ac-char">Zieht sich abrupt und ungeplant zurück – aus Burnout, persönlichem Trauma oder Überforderung. Hinterlässt ein Führungsvakuum, das die Transition destabilisiert.</div>
+        <div class="ac-traits">Stiller Abgang · Autoritätsverlust · Desorientierung</div>
+        <div class="ac-quote">„He disappeared one day. No announcement, no handover." — Interview D3, Case Delta</div>
+        <div class="ac-cases">Fallbeispiele: C26 (Delta), C20 (Beta)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NACHFOLGER -->
+  <div class="arch-section" style="margin-top:12px;">
+    <div class="arch-group-header">
+      <span>🎯</span> Nachfolger (Successors) <span class="ag-tag">4 Archetypen</span>
+      <span style="font-size:12px;font-weight:400;opacity:.8;">Wie reagiert der externe Manager auf das geerbte Umfeld?</span>
+    </div>
+    <div class="arch-cards">
+      <div class="arch-card pos">
+        <div class="ac-name">Integrator</div>
+        <div class="ac-char">Balanciert Innovation und Sensibilität für Legacy-Dynamiken. Der stabilste Archetype: investiert Zeit in Stakeholder-Mapping und Dialog, bevor operative Reformen eingeleitet werden.</div>
+        <div class="ac-traits">Empathisch · adaptiv · beziehungsorientiert</div>
+        <div class="ac-quote">„He took the time to understand us before changing things." — Interview T2, Senior Manager, Case Theta</div>
+        <div class="ac-cases">Fallbeispiele: C29 (Theta), C23 (Alpha) — dominant in Legacy Stewards (15 von 17 Integrator-Kodierungen)</div>
+      </div>
+      <div class="arch-card">
+        <div class="ac-name">Challenger</div>
+        <div class="ac-char">Treibt Transformation aktiv und disruptiv voran. Stört eingefahrene Routinen, um Erneuerung zu katalysieren. Risikofaktor: Widerstand ohne narrative Alignment oder Governance-Vorbereitung.</div>
+        <div class="ac-traits">Mutig · disruptiv · transformativ</div>
+        <div class="ac-quote">„He shook things up from day one. And not everyone liked it." — Interview G3, Board Member, Case Gamma</div>
+        <div class="ac-cases">Fallbeispiele: C10 (Gamma), C12 (Epsilon) — dominant in Strategic Revitalisers</div>
+      </div>
+      <div class="arch-card pos">
+        <div class="ac-name">Guardian</div>
+        <div class="ac-char">Fokussiert auf Stabilität und inkrementelle Verbesserung. Gewinnt Vertrauen durch operative Kompetenz und verlässliche Kontinuität, ohne den Wandel aktiv voranzutreiben.</div>
+        <div class="ac-traits">Zuverlässig · vertrauensbasiert · stabilitätsorientiert</div>
+        <div class="ac-cases">Fallbeispiele: C07 (Zeta), C23 (Alpha) — dominant in Legacy Stewards und Hybrid Navigators</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Misfit</div>
+        <div class="ac-char">Scheitert daran, kulturell oder symbolisch in die Organisation zu integrieren. Trotz technischer Kompetenz fehlt die relationale Legitimität – Isolation, Widerstand und fehlendes Mandat sind die Folge.</div>
+        <div class="ac-traits">Isoliert · widerstanden · fehlendes Mandat</div>
+        <div class="ac-quote">„He never became one of us. Even after a year, he felt like a guest." — Interview B2, Mitarbeiter, Case Beta</div>
+        <div class="ac-cases">Fallbeispiele: C20 (Beta), C26 (Delta) — dominant in Crisis Intervenors (10 von 14 Misfit-Kodierungen)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAMILIENGESELLSCHAFTER -->
+  <div class="arch-section" style="margin-top:12px;">
+    <div class="arch-group-header">
+      <span>🏛️</span> Familiengesellschafter (Family Shareholders) <span class="ag-tag">4 Archetypen</span>
+      <span style="font-size:12px;font-weight:400;opacity:.8;">Weniger sichtbar, aber gleich mächtig in der Mandatskonstruktion</span>
+    </div>
+    <div class="arch-cards">
+      <div class="arch-card pos">
+        <div class="ac-name">Anchor</div>
+        <div class="ac-char">Stabilisiert den Übergang aktiv, ermöglicht das Onboarding und gibt dem Nachfolger interne Fürsprache. Emotionales Kapital der Familie in Form von Unterstützung mobilisiert.</div>
+        <div class="ac-traits">Konsistent · emotional geerdet · ermöglichend</div>
+        <div class="ac-quote">„We saw ourselves as ballast stabilising the ship." — Interview E4, Gesellschafterin, Case Eta</div>
+        <div class="ac-cases">Fallbeispiele: C09 (Eta), C29 (Theta)</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Phantom Owner</div>
+        <div class="ac-char">Emotional investiert, aber von der operativen Realität entfremdet. Blockiert Initiativen ohne Verantwortung zu übernehmen – passive-aggressive Machtausübung durch Veto-Positionierung.</div>
+        <div class="ac-traits">Passiv-aggressiv · realitätsfern · machtbewusst</div>
+        <div class="ac-quote">„They wanted to have a say, but not take responsibility." — Thesis S. 175</div>
+        <div class="ac-cases">Fallbeispiele: C12 (Epsilon), C26 (Delta)</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Internal Competitor</div>
+        <div class="ac-char">Konkurriert mit dem externen Nachfolger um Einfluss und Ressourcen. Repräsentiert häufig generationalen Konflikt oder eine alternative Vorstellung, wie die Firma geführt werden sollte.</div>
+        <div class="ac-traits">Untergrabend · rivalös · generationaler Konflikt</div>
+        <div class="ac-cases">Fallbeispiele: C20 (Beta), C09 (Eta)</div>
+      </div>
+      <div class="arch-card">
+        <div class="ac-name">Narrator</div>
+        <div class="ac-char">Prägt die Nachfolge-Narrative und die öffentliche Wahrnehmung des Übergangs aktiv. Als Geschichtenerzähler und Bedeutungsschöpfer übersetzt er komplexe Veränderungen für Belegschaft und Stakeholder.</div>
+        <div class="ac-traits">Storyteller · Sinnstifter · emotionaler Übersetzer</div>
+        <div class="ac-cases">Fallbeispiele: C26 (Delta), C07 (Zeta)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BERATER -->
+  <div class="arch-section" style="margin-top:12px;">
+    <div class="arch-group-header">
+      <span>🤝</span> Berater (Advisors) <span class="ag-tag">4 Archetypen</span>
+      <span style="font-size:12px;font-weight:400;opacity:.8;">Operieren an den Rändern formaler Autorität, aber mit erheblichem Einfluss</span>
+    </div>
+    <div class="arch-cards">
+      <div class="arch-card pos">
+        <div class="ac-name">Process Architect</div>
+        <div class="ac-char">Entwirft und strukturiert die Prozessarchitektur der Transition. Methodisch und planungsgetrieben – mappt Stakeholder, designt Governance-Strukturen, begleitet das Onboarding.</div>
+        <div class="ac-traits">Methodisch · planungsgetrieben · Stakeholder-Mapper</div>
+        <div class="ac-cases">Fallbeispiele: C10 (Gamma), C12 (Epsilon) — dominant in Strategic Revitalisers</div>
+      </div>
+      <div class="arch-card pos">
+        <div class="ac-name">Mediator</div>
+        <div class="ac-char">Managt Spannungen zwischen Stakeholdern, facilitiert Vertrauen und fungiert als interpersonaler Brückenbauer. Empathische Vertrauensbroker mit hoher interpersonaler Agilität.</div>
+        <div class="ac-traits">Empathisch · Vertrauensbroker · interpersonale Agilität</div>
+        <div class="ac-cases">Fallbeispiele: C09 (Eta), C29 (Theta) — dominant in Hybrid Navigators (7 von 8 Mediator-Kodierungen)</div>
+      </div>
+      <div class="arch-card neg">
+        <div class="ac-name">Executor</div>
+        <div class="ac-char">Implementiert Veränderungen ohne kulturelle Sensibilität oder Werte-Alignment. Technisch kompetent, aber symbolisch problematisch – beschleunigt Widerstand statt Vertrauen aufzubauen.</div>
+        <div class="ac-traits">Technisch · assertiv · Werte-Misalignment</div>
+        <div class="ac-cases">Fallbeispiele: C20 (Beta), C26 (Delta)</div>
+      </div>
+      <div class="arch-card pos">
+        <div class="ac-name">Symbolic Endorser</div>
+        <div class="ac-char">Verleiht dem Nachfolger Glaubwürdigkeit durch statusbasierte Bestätigung. Als Türöffner und Confidence Amplifier etabliert er das soziale Mandat des Nachfolgers in der Community.</div>
+        <div class="ac-traits">Statusorientiert · Türöffner · Confidence Amplifier</div>
+        <div class="ac-cases">Fallbeispiele: C07 (Zeta), C23 (Alpha) — dominant in Legacy Stewards</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archetype-Cluster Heatmap Insights -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-header">Archetypen-Verteilung je Cluster – Zentrale Muster (Figure 2, Neusser 2025, S. 174)</div>
+    <div class="card-body">
+      <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">
+        Die Heatmap (Figure 2) zeigt die relative Häufigkeit jedes Archetyps je Cluster, basierend auf 102 kodierten Interviews.
+        Die Intensität misst <em>salient enactment</em> – wann eine Rolle den Sukzessionsverlauf signifikant beeinflusst hat,
+        trianguliert über Interviews, Dokumente und kontextuelle Dynamiken.
+      </p>
+      <div class="grid-2">
+        <div style="background:var(--light);border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:8px;">🏛 Legacy Stewards</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            <strong>Dominante Archetypen:</strong> Integrator (15), Guardian (10), Architect (13), Symbolic Endorser (3)<br>
+            Stabilität und Kontinuität erfordern aktives Mentoring und inkrementellen Legitimitätsaufbau.
+            Der <em>Integrator</em> ist der typische Erfolgsarchetype in diesem Cluster.
+          </p>
+        </div>
+        <div style="background:#FFF5F5;border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:var(--red);font-size:13px;margin-bottom:8px;">⚡ Crisis Intervenors</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            <strong>Dominante Archetypen:</strong> Ghost (11), Misfit (10), Refugee (7), Executor (2)<br>
+            Gescheiterte oder unvollständige Transitionen. Ghost und Misfit markieren charakteristisch
+            die Unfähigkeit, soziales Mandat ohne strukturelle Unterstützung aufzubauen.
+          </p>
+        </div>
+        <div style="background:var(--light);border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:var(--accent);font-size:13px;margin-bottom:8px;">🚀 Strategic Revitalisers</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            <strong>Dominante Archetypen:</strong> Challenger (6), Gatekeeper (6), Process Architect (2), Integrator (1)<br>
+            Transformation unter strukturierten Bedingungen – der <em>Challenger</em> katalysiert Erneuerung,
+            der <em>Gatekeeper</em> moderiert die kulturelle Geschwindigkeit.
+          </p>
+        </div>
+        <div style="background:#F0F5FF;border-radius:6px;padding:14px;">
+          <p style="font-weight:700;color:#5B7FAB;font-size:13px;margin-bottom:8px;">🧭 Hybrid Navigators</p>
+          <p style="font-size:12.5px;line-height:1.5;">
+            <strong>Dominante Archetypen:</strong> Mediator (7), Guardian (5), Anchor (4), Gatekeeper (2)<br>
+            Diffuses Archetype-Profil – Ambiguität und relationale Spannungen erfordern konstante
+            Verhandlung. <em>Mediator</em> und <em>Anchor</em> sind die stabilisierenden Kräfte.
+          </p>
+        </div>
+      </div>
+      <div class="pull-quote" style="margin-top:16px;">
+        „Actor roles are not merely reflective of structure — they help co-create the trajectory by amplifying or compensating for institutional constraints."
+        <div class="source">— Neusser (2025), S. 173</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     FORSCHUNGSPOTENZIAL
+     ══════════════════════════════════════════════════════════════════════════ -->
+<section id="forschung">
+  <div class="section-banner" style="background:#2A3F72;">
+    <span class="stag" style="background:#E8A838;color:#1A2C5A;">Forschung &amp; Lehre</span>
+    <div>
+      <h2>Forschungspotenzial – Brücken zu PM, Digitalisierung &amp; ABWL</h2>
+      <div style="font-size:13px;opacity:.8;margin-top:3px;">Wie die Dissertationserkenntnisse die Forschungsagenda der Professur informieren</div>
+    </div>
+  </div>
+
+  <p class="lead">
+    Die Erkenntnisse zu externer Nachfolge in Familienunternehmen sind kein Nischenbeitrag zur Familienforschung.
+    Sie berühren fundamentale Fragen des <strong>Projektmanagements</strong> (wie gewinnen externe Führungskräfte
+    Legitimität in fremden Organisationen?), der <strong>Digitalisierung</strong> (wie navigieren Transformationsagenten
+    kulturellen Widerstand?) und der <strong>ABWL</strong> (welche Governance- und Institutionenlogiken prägen
+    organisationale Übergänge?). Diese Sektion skizziert konkrete Forschungspotenziale je Domäne.
+  </p>
+
+  <!-- PM -->
+  <div class="research-domain">
+    <div class="rd-header" style="background:var(--light);border-bottom:2px solid var(--navy);">
+      <div class="rd-icon" style="background:var(--navy);color:var(--white);">📊</div>
+      <div>
+        <h3 style="color:var(--navy);">Projektmanagement – Legitimität als Erfolgsfaktor</h3>
+        <div class="rd-sub" style="color:var(--gray);">MSTM als Diagnose-Tool für externe PM-Legitimität in Organisationen</div>
+      </div>
+    </div>
+    <div class="rd-body" style="padding-top:14px;">
+      <div class="highlight-box" style="margin-bottom:14px;">
+        „Digitalisierungsprojekte sind Sukzessionsprojekte im Verborgenen." — Externe PMs haben formale Autorität (Charter, Budget, Titel), aber keine relationale Legitimität.
+      </div>
+      <div class="rd-item" style="border-color:var(--navy);">
+        <strong>Externe PM-Legitimität als Forschungsgegenstand</strong>
+        <p>Externe Projektmanager betreten – wie externe Nachfolger – fremde Organisationen mit formalem Auftrag aber ohne soziales Mandat. Die MSTM-Dimensionen (Mechanisms: Onboarding-Rituale; Structure: Projektcharter, Governance; Trust: Stakeholder-Beziehungen; Mandate: Handlungsautorität) bieten einen kohärenten theoretischen Rahmen zur Analyse von PM-Legitimierungsprozessen. Forschungsfrage: Unter welchen Governance-Bedingungen gelingt externen PMs der Aufbau operativer Autorität in Veränderungsprojekten?</p>
+        <div class="rd-ref">Anknüpfungspunkte: Legitimacy Theory (Suchman, 1995); Stakeholder Management (Freeman, 1984); Projectification of Organizations (Midler, 1995)</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--accent);">
+        <strong>Stakeholder-Archetypen in Projekten – Transfer der 16 Archetypes</strong>
+        <p>Die 16 Akteurs-Archetypen beschreiben universelle Rollenlogiken in Transformationsprozessen: Ghost (informale Einflussnahme von Legacy-Managern), Gatekeeper (kulturelle Bremsklötze), Integrator vs. Challenger (PM-Positionierung). Eine empirische Übertragungsstudie auf PM-Kontexte (IT-Projekte, ERP-Einführungen, Restrukturierungen) würde neue Erkenntnisse zu Stakeholder-Dynamiken und Projekterfolg liefern.</p>
+        <div class="rd-ref">Anknüpfungspunkte: Project Stakeholder Management (PMI, PMBOK 7); Archetypes in Organizations (Jung; Pearson &amp; Marr); Organizational Role Theory</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--green);">
+        <strong>Governance-Reife als PM-Kontextfaktor</strong>
+        <p>Die Dissertation zeigt, dass Governance-Formalität den zentralen Kontextfaktor für Mandatsbildung darstellt. Übertragen auf PM: Organisationen mit hoher PM-Governance-Reife (Portfolio-Management, PMO-Institutionalisierung, klare Eskalationspfade) bieten externe PMs bessere Legitimierungsbedingungen als ad-hoc-Strukturen. Längsschnittsstudien zu PM-Governance-Maturity und Projekterfolg wären ein natürlicher Forschungsfolgeschritt.</p>
+        <div class="rd-ref">Anknüpfungspunkte: PM Maturity Models (OPM3, P3M3); Governance in Projects (Turner, 2009); Family Business Governance (Suess-Reyes &amp; Fuetsch, 2016)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITALISIERUNG -->
+  <div class="research-domain">
+    <div class="rd-header" style="background:#FFF8E7;border-bottom:2px solid var(--amber);">
+      <div class="rd-icon" style="background:var(--amber);color:var(--white);">💻</div>
+      <div>
+        <h3 style="color:var(--charcoal);">Digitalisierung – Transformation als Legitimierungsherausforderung</h3>
+        <div class="rd-sub" style="color:var(--gray);">Digitaler Wandel als strukturell ähnlicher Prozess zu externer Nachfolge</div>
+      </div>
+    </div>
+    <div class="rd-body" style="padding-top:14px;">
+      <div class="rd-item" style="border-color:var(--amber);">
+        <strong>Digitale Transformation als Succession-ähnlicher Prozess</strong>
+        <p>Digital-Transformation-Leaders (CDOs, IT-Projektleiter, agile Coaches) werden extern in Organisationen eingesetzt, um Prozesse zu digitalisieren – und stehen vor denselben Legitimierungsherausforderungen wie externe Nachfolger: Wie bauen sie Autorität in Organisationen auf, in denen Legacy-Strukturen und kulturelle Trägheit dominieren? Das MSTM-Framework bietet einen neuen theoretischen Rahmen zur Analyse von Digital-Transformation-Leadership-Legitimität jenseits technischer Kompetenzmodelle.</p>
+        <div class="rd-ref">Anknüpfungspunkte: Digital Leadership (Schwarzmüller et al., 2018); CDO Role (Tumbas et al., 2017); Change Readiness in SMEs</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--amber);">
+        <strong>Digitalisierung in Mittelstand-Familienunternehmen – eine Lücke</strong>
+        <p>Die Dissertation zeigt, dass Strategic Revitalisers (Gamma, Epsilon) Digitalisierung als primären Trigger für externe Nachfolge nutzten. Die Besonderheit: Digitalisierung in Familienunternehmen trifft auf Socioemotional Wealth-Schutzlogiken (Gomez-Mejia et al., 2007), die Veränderungsresistenz erzeugen. Forschungsfrage: Unter welchen Bedingungen akzeptieren Familiengesellschafter digitalen Wandel als Legitimierungsnarrativ – und wann scheitert er?</p>
+        <div class="rd-ref">Anknüpfungspunkte: SEW und Digitalisierung; Mittelstand Digital Agenda; Institutional Logics in Family Firms (Duran et al., 2016)</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--amber);">
+        <strong>Archetypen in digitalen Transformationsprojekten – Challenger vs. Guardian</strong>
+        <p>Der Challenger-Archetype katalysiert digitale Transformation, während der Guardian Stabilität sichert. In der Praxis kollidieren beide in denselben ERP-Einführungs- oder E-Commerce-Projekten. Eine Untersuchung, welche Archetypen-Konstellationen digitale Transformationserfolge fördern oder hemmen, wäre ein unmittelbar praxisrelevanter Forschungsbeitrag für KMU-Digitalisierungsprogramme.</p>
+        <div class="rd-ref">Anknüpfungspunkte: Organizational Ambidexterity (O'Reilly &amp; Tushman); Digital Transformation Archetypes; Change Resistance in SMEs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABWL -->
+  <div class="research-domain">
+    <div class="rd-header" style="background:#F0F5FF;border-bottom:2px solid var(--accent);">
+      <div class="rd-icon" style="background:var(--accent);color:var(--white);">🏢</div>
+      <div>
+        <h3 style="color:var(--navy);">Allgemeine BWL – Organisationale Legitimität &amp; Governance</h3>
+        <div class="rd-sub" style="color:var(--gray);">Breitere institutionentheoretische und governance-bezogene Implikationen</div>
+      </div>
+    </div>
+    <div class="rd-body" style="padding-top:14px;">
+      <div class="rd-item" style="border-color:var(--accent);">
+        <strong>Legitimationstheorie in Organisationsübergängen – neue Typologisierung</strong>
+        <p>Suchman (1995) unterscheidet pragmatische, kognitive und moralische Legitimität. Die Dissertation erweitert dies um eine dynamische Perspektive: Wie werden diese Legitimierungsformen während Führungsübergängen aktiviert, kombiniert und verloren? Das MSTM-Framework liefert eine empirisch fundierte Erweiterung der Legitimacy Theory für Übergangssituationen – über Familienunternehmen hinaus anwendbar auf Unternehmensübernahmen, M&amp;A-Integration und Restrukturierungen.</p>
+        <div class="rd-ref">Anknüpfungspunkte: Legitimacy Theory (Suchman, 1995; Scott, 2013); Institutional Logics (Thornton et al.); Organizational Identity Change</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--accent);">
+        <strong>Socioemotional Wealth (SEW) als Resistenz- und Ermöglichungsfaktor</strong>
+        <p>Die Dissertation zeigt, dass SEW (Gomez-Mejia et al., 2007) nicht nur Risikoaversion erklärt, sondern auch aktiv als narrative Ressource im Legitimierungsprozess eingesetzt wird: Legacy Stewards nutzen SEW als Kontinuitätsnarrativ, Crisis Intervenors scheitern am SEW-Schutzwall. Forschungslücke: Wie variiert SEW-Instrumentalisierung mit Governance-Reife und Eigentumsstruktur? Longitudinale Studien in deutschen Mittelstand-Familienunternehmen wären besonders wertvoll.</p>
+        <div class="rd-ref">Anknüpfungspunkte: SEW (Gomez-Mejia et al., 2007; Berrone et al., 2012); Family Business Identity; Behavioral Agency Model</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--accent);">
+        <strong>Governance als Prozess – jenseits statischer Strukturanalyse</strong>
+        <p>Klassische Governance-Forschung analysiert Struktur-Output-Beziehungen statisch. Die Dissertation zeigt, dass Governance eine <em>enacted practice</em> ist – Entscheidungsrechte werden situativ konstruiert, verhandelt und reinterpretiert. Besonders bei Hybrid Navigators zeigt sich, dass formal starke Governance-Strukturen durch informale Akteurslogiken (Ghost, Phantom Owner) unterlaufen werden können. Dies eröffnet ein neues Forschungsfeld zur Prozesshaftigkeit von Corporate Governance.</p>
+        <div class="rd-ref">Anknüpfungspunkte: Corporate Governance in Family Firms (Schulze et al.); Practice Theory (Whittington); Governance as Process (Hendry &amp; Kiel)</div>
+      </div>
+      <div class="rd-item" style="border-color:var(--green);">
+        <strong>Lehrpotenzial: Fallstudien-basierte BWL-Ausbildung</strong>
+        <p>Die 8 Kernfälle (Alpha bis Theta) bieten reichhaltiges Fallstudienmaterial für Lehrveranstaltungen zu Organisationsverhalten, Führung, Change Management und Corporate Governance. Jeder Fall illustriert eine spezifische Kombination von Governance-Struktur, narrativer Rahmung und Akteurslogiken – ideal für Rollenspiele, Dilemma-Analyse und MSTM-Anwendungsübungen im Unterricht. Dies schafft eine direkte Verbindung zwischen Forschung und Lehre der Professur PM, Digitalisierung &amp; ABWL.</p>
+        <div class="rd-ref">Anknüpfungspunkte: Case-based Learning (HBS Method); Experiential Learning (Kolb); Problem-based Learning in Management Education</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sources">
+    <strong>Zentrale Literatur / Key References:</strong><br>
+    Neusser, C. (2025). <em>Navigating External Succession in German Mittelstand Family-Owned Manufacturing Companies.</em> DBA Thesis, University of Reading / Henley Business School.<br>
+    Gomez-Mejia, L. R., Haynes, K. T., Núñez-Nickel, M., Jacobson, K. J. L., &amp; Moyano-Fuentes, J. (2007). Socioemotional wealth and business risks in family-controlled firms. <em>Administrative Science Quarterly, 52</em>(1), 106–137.<br>
+    Scott, W. R. (2013). <em>Institutions and Organizations</em> (4th ed.). SAGE.<br>
+    Suchman, M. C. (1995). Managing legitimacy: Strategic and institutional approaches. <em>Academy of Management Review, 20</em>(3), 571–610.<br>
+    Schwaber, K. &amp; Sutherland, J. (2020). <em>The Scrum Guide.</em> scrumguides.org<br>
+    Suess-Reyes, J. &amp; Fuetsch, E. (2016). The future of family farming: A literature review on innovative, sustainable and succession-oriented strategies. <em>Journal of Rural Studies, 47</em>, 117–140.<br>
+    Zaheer, A., McEvily, B., &amp; Perrone, V. (1998). Does trust matter? Exploring the effects of interorganizational and interpersonal trust on performance. <em>Organization Science, 9</em>(2), 141–159.
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer style="background:var(--navy);color:rgba(255,255,255,0.6);text-align:center;padding:18px;font-size:12px;">
+  HS Merseburg · Probevorlesung · Christian Neusser, DBA · University of Reading / Henley Business School (2025)
+  &nbsp;|&nbsp; Wissensseite erstellt für die Bewerbung auf Professur Projektmanagement, Digitalisierung &amp; ABWL
+</footer>
+
+</body>
+</html>
